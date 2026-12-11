@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8c9b72" />
+  <title>Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to our wedding." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@400;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+
+  <!-- heart shape (scratch card ke liye) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.92 C0.18,0.68 0,0.5 0,0.3 C0,0.12 0.13,0.02 0.27,0.02 C0.4,0.02 0.47,0.1 0.5,0.2 C0.53,0.1 0.6,0.02 0.73,0.02 C0.87,0.02 1,0.12 1,0.3 C1,0.5 0.82,0.68 0.5,0.92 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- ================= OPENING GATE ================= -->
+  <div id="gate">
+    <div class="curtain cl"></div>
+    <div class="curtain cr"></div>
+    <div class="door dl"></div>
+    <div class="door dr"></div>
+
+    <div class="seal" id="seal">
+      <div id="sealSvg"></div>
+      <div class="thread" id="thread"><i></i></div>
+    </div>
+    <p class="tap" id="tapText"></p>
+  </div>
+
+  <!-- ================= SITE ================= -->
+  <div id="app">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <img class="scene" src="assets/images/scene.svg" alt="" />
+      <div class="hero-content">
+        <p class="arabic">بسم الله الرحمن الرحيم</p>
+        <i class="heart-ic">♥</i>
+        <p class="married" data-i18n="married"></p>
+        <div class="orn"><span></span><i>♥</i><span></span></div>
+
+        <h1 class="script big" id="heroBride"></h1>
+        <p class="parents"><span data-i18n="daughterOf"></span><br /><b id="brideParents"></b></p>
+
+        <p class="script amp">&amp;</p>
+
+        <h1 class="script big" id="heroGroom"></h1>
+        <p class="parents"><span data-i18n="sonOf"></span><br /><b id="groomParents"></b></p>
+
+        <p class="scroll-hint"><span data-i18n="scroll"></span><i>⌄</i></p>
+      </div>
+    </section>
+
+    <!-- HONOR TEXT -->
+    <section class="sec honor">
+      <p class="rv honor-text" id="honorText"></p>
+      <div class="orn rv"><span></span><i>♥</i><span></span></div>
+    </section>
+
+    <!-- SCRATCH TO REVEAL -->
+    <section class="sec scratch-sec">
+      <h2 class="script title rv" data-i18n="scratchTitle"></h2>
+      <div class="orn rv"><span></span><i>♥</i><span></span></div>
+
+      <div class="heart-wrap rv" id="heartWrap">
+        <div class="heart-clip">
+          <div class="heart-content">
+            <p class="script inv" data-i18n="invited"></p>
+            <p class="date-big" id="revDate"></p>
+            <p class="date-sub" id="revDay"></p>
+            <p class="date-sub" id="revTime"></p>
+          </div>
+          <canvas id="scratch"></canvas>
+        </div>
+        <svg class="heart-outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0.5,0.92 C0.18,0.68 0,0.5 0,0.3 C0,0.12 0.13,0.02 0.27,0.02 C0.4,0.02 0.47,0.1 0.5,0.2 C0.53,0.1 0.6,0.02 0.73,0.02 C0.87,0.02 1,0.12 1,0.3 C1,0.5 0.82,0.68 0.5,0.92 Z" fill="none" stroke="#8c9b72" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <p class="hint rv" id="scratchHint" data-i18n="scratchHint"></p>
+      <button class="btn" id="saveBtn" data-i18n="saveDate" hidden></button>
+    </section>
+
+    <!-- PHOTOS (optional) -->
+    <section class="sec photos" id="photosSec" hidden>
+      <h2 class="script title rv" data-i18n="photos"></h2>
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="sec count-sec">
+      <h2 class="script title rv" data-i18n="countTitle"></h2>
+      <div class="orn rv"><span></span><i>♥</i><span></span></div>
+      <div class="count-grid rv">
+        <div class="cbox"><b id="cd-d">00</b><span data-i18n="days"></span></div>
+        <div class="cbox"><b id="cd-h">00</b><span data-i18n="hours"></span></div>
+        <div class="cbox"><b id="cd-m">00</b><span data-i18n="minutes"></span></div>
+        <div class="cbox"><b id="cd-s">00</b><span data-i18n="seconds"></span></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="sec timeline-sec">
+      <h2 class="script title rv" data-i18n="timeline"></h2>
+      <div class="orn rv"><span></span><i>✦</i><span></span></div>
+      <div class="tl" id="timeline"></div>
+    </section>
+
+    <!-- VENUE -->
+    <section class="sec venue-sec">
+      <div class="pin rv">⌖</div>
+      <h2 class="script title rv" data-i18n="venue"></h2>
+      <h3 class="venue-name rv" id="venueName"></h3>
+      <p class="venue-addr rv" id="venueAddr"></p>
+      <div class="map rv"><iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div>
+      <a class="btn" id="mapBtn" target="_blank" rel="noopener" data-i18n="openMaps"></a>
+    </section>
+
+    <!-- DETAILS (dress code, transport, ...) -->
+    <section class="sec details-sec" id="details"></section>
+
+    <!-- RSVP (optional) -->
+    <section class="sec rsvp-sec" id="rsvpSec" hidden>
+      <h2 class="script title rv" data-i18n="rsvp"></h2>
+      <p class="hint rv" data-i18n="rsvpSub"></p>
+      <form id="rsvpForm" class="rsvp-form rv">
+        <label><span data-i18n="name"></span><input type="text" id="gName" required data-ph="namePh" /></label>
+        <label><span data-i18n="guests"></span>
+          <select id="gCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+        <label><span data-i18n="attend"></span>
+          <select id="gAttend"><option value="yes" data-i18n="yes"></option><option value="no" data-i18n="no"></option></select></label>
+        <label><span data-i18n="msg"></span><textarea id="gMsg" rows="3" data-ph="msgPh"></textarea></label>
+        <button type="submit" class="btn" data-i18n="send"></button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p class="arabic">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
+      <h2 class="script foot-names" id="footNames"></h2>
+      <p class="foot-date" id="footDate"></p>
+      <p class="made"><span data-i18n="madeWith"></span> ♥</p>
+    </footer>
+  </div>
+
+  <!-- fixed buttons + confetti -->
+  <div id="ui">
+    <button id="musicBtn" class="ui-btn music" aria-label="Music"><span class="bars"><b></b><b></b><b></b><b></b></span></button>
+    <button id="langBtn" class="ui-btn lang" aria-label="Language"></button>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <audio id="bgm" loop preload="auto"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
